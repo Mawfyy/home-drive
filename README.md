@@ -1,42 +1,54 @@
-# sv
+# home drive
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A small self-hosted file uploader built with SvelteKit, Svelte 5, and Tailwind CSS 4. Upload files, browse them as cards, preview images, download anything, or delete files you no longer need.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Upload files via a simple form (duplicate names are auto-renamed with `(1)`, `(2)`, ...)
+- Card grid with live image previews (lazy-loaded)
+- Click a card to download the file; images open inline, everything else downloads as an attachment
+- Delete files straight from the grid
+- Calm, low-contrast theme designed to be easy on the eyes
+
+## Stack
+
+- [SvelteKit](https://svelte.dev/docs/kit) + Svelte 5
+- [Tailwind CSS 4](https://tailwindcss.com)
+- TypeScript
+
+## Getting started
 
 ```sh
-# create a new project
-npx sv create my-app
+npm install
 ```
 
-To recreate this project with the same configuration:
+Create a `.env` file pointing at your files directory (it also defaults to `./files` relative to the project root):
 
-```sh
-# recreate this project
-npx sv@0.17.0 create --template minimal --types ts --install npm home-drive-frontend
+```env
+FILES_DIR=/path/to/your/files
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Then run the dev server:
 
 ```sh
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Open http://localhost:5173 (or the printed URL).
 
-To create a production version of your app:
+## Scripts
 
-```sh
-npm run build
-```
+| Command          | Description                        |
+| ---------------- | ---------------------------------- |
+| `npm run dev`    | Start the dev server               |
+| `npm run build`  | Build for production               |
+| `npm run preview`| Preview the production build       |
+| `npm run check`  | Typecheck with `svelte-check`      |
 
-You can preview the production build with `npm run preview`.
+## How it works
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- `/` — uploads and lists files (`src/routes/+page.server.ts`)
+- `/upload` — `POST` endpoint that saves uploaded files (`src/routes/upload/+server.ts`)
+- `/files/[name]` — serves a file inline or as a download, and handles `DELETE` (`src/routes/files/[name]/+server.ts`)
+
+Uploaded files live on disk in the directory configured by `FILES_DIR`. They are not served as static assets — everything goes through the `/files/[name]` endpoint.

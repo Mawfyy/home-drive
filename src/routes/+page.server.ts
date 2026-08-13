@@ -1,10 +1,6 @@
-import path from "path";
-import type { PageServerLoad } from "./$types";
-import fs from 'fs/promises';
-import { FILES_PATH } from '$lib/server/files';
+import { redirect } from '@sveltejs/kit';
+import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-    let entries = await fs.readdir(FILES_PATH, { withFileTypes: true });
-    let files = entries.map(file => ({ name: file.name, type: path.extname(file.name) }));
-    return { files: files };
+	throw redirect(303, '/browse');
 };

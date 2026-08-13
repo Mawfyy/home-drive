@@ -1,7 +1,7 @@
 import { error, type RequestHandler } from '@sveltejs/kit';
 import path from 'node:path';
 import fs from 'node:fs';
-import { FILES_PATH } from '$lib/server/files';
+import { safeResolve } from '$lib/server/files';
 
 const MIME: Record<string, string> = {
 	'.jpg': 'image/jpeg',
@@ -17,9 +17,9 @@ const MIME: Record<string, string> = {
 };
 
 export const GET: RequestHandler = async ({ params, url }) => {
-	const name = path.basename(params.name ?? '');
+	const name = path.basename(params.path ?? '');
 	if (!name) throw error(404, 'File not found');
-	const filePath = path.join(FILES_PATH, name);
+	const filePath = safeResolve(params.path ?? '');
 	const stat = await fs.promises.stat(filePath).catch(() => null);
 	if (!stat || !stat.isFile()) throw error(404, 'File not found');
 
@@ -37,9 +37,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
 };
 
 export const DELETE: RequestHandler = async ({ params }) => {
-	const name = path.basename(params.name ?? '');
+	const name = path.basename(params.path ?? '');
 	if (!name) throw error(404, 'File not found');
-	const filePath = path.join(FILES_PATH, name);
+	const filePath = safeResolve(params.path ?? '');
 	try {
 		await fs.promises.unlink(filePath);
 	} catch {

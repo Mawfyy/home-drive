@@ -1,21 +1,26 @@
 <script lang="ts">
 	import file_preview from '../../assets/file-preview.png';
 
-	let { files } = $props();
+	let { files, rel = '' } = $props();
 
 	const PREVIEWABLE = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'];
 
+	const href = (name: string, suffix = '') => {
+		const parts = [rel, name].filter(Boolean).map(encodeURIComponent);
+		return `/files/${parts.join('/')}${suffix}`;
+	};
+
 	function previewSrc(name: string, type: string) {
-		return PREVIEWABLE.includes(type.toLowerCase()) ? `/files/${encodeURIComponent(name)}` : file_preview;
+		return PREVIEWABLE.includes(type.toLowerCase()) ? href(name) : file_preview;
 	}
 
 	function download(name: string) {
-		window.location.href = `/files/${encodeURIComponent(name)}?download=1`;
+		window.location.href = href(name, '?download=1');
 	}
 
 	async function remove(name: string) {
 		if (!confirm(`Delete "${name}"?`)) return;
-		await fetch(`/files/${encodeURIComponent(name)}`, { method: 'DELETE' });
+		await fetch(href(name), { method: 'DELETE' });
 		location.reload();
 	}
 </script>
