@@ -1,6 +1,7 @@
 # home drive
 
 A small self-hosted file uploader built with SvelteKit, Svelte 5, and Tailwind CSS 4. Upload files, browse them as cards, preview images, download anything, or delete files you no longer need.
+<img width="1920" height="953" alt="image" src="https://github.com/user-attachments/assets/efea0f66-36fe-4e68-b8ab-5364e9a72305" />
 
 ## Features
 
@@ -8,7 +9,6 @@ A small self-hosted file uploader built with SvelteKit, Svelte 5, and Tailwind C
 - Card grid with live image previews (lazy-loaded)
 - Click a card to download the file; images open inline, everything else downloads as an attachment
 - Delete files straight from the grid
-- Calm, low-contrast theme designed to be easy on the eyes
 
 ## Stack
 
