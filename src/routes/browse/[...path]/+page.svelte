@@ -38,7 +38,7 @@
 			/>
 			<button
 				type="submit"
-				class="rounded-lg bg-sage px-5 py-2 text-sm font-medium text-white hover:bg-sage-deep transition cursor-pointer"
+				class="rounded-lg bg-sage px-5 py-2 text-sm font-medium text-on-sage hover:bg-sage-deep transition cursor-pointer"
 			>
 				upload
 			</button>

@@ -1,11 +1,42 @@
 @import "tailwindcss";
 
+:root {
+	--bg: #f3efe7;
+	--surface: #fbf9f3;
+	--ink: #45423b;
+	--muted: #8b867a;
+	--sage: #7d8f69;
+	--sage-deep: #647454;
+	--line: #e6e0d3;
+	--thumb: #f1ede3;
+	--danger: #a0503c;
+	--on-sage: #ffffff;
+	color-scheme: light;
+}
+
+.dark {
+	--bg: #16151f;
+	--surface: #201f2b;
+	--ink: #e4e0ec;
+	--muted: #918ba6;
+	--sage: #9aa1c4;
+	--sage-deep: #b9bfdd;
+	--line: #322f40;
+	--thumb: #1a1924;
+	--danger: #d9927f;
+	--on-sage: #16151f;
+	color-scheme: dark;
+}
+
 @theme {
-	--color-cream: #f3efe7;
-	--color-surface: #fbf9f3;
-	--color-ink: #45423b;
-	--color-muted: #8b867a;
-	--color-sage: #7d8f69;
-	--color-sage-deep: #647454;
-	--color-line: #e6e0d3;
+	--color-cream: var(--bg);
+	--color-surface: var(--surface);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-sage: var(--sage);
+	--color-sage-deep: var(--sage-deep);
+	--color-line: var(--line);
+	--color-thumb: var(--thumb);
+	--color-danger: var(--danger);
+	--color-on-sage: var(--on-sage);
 }

@@ -35,7 +35,7 @@
 					aria-label={`Download ${file.name}`}
 				>
 					<img
-						class="w-full aspect-video object-contain p-4 bg-[#f1ede3]"
+						class="w-full aspect-video object-contain p-4 bg-thumb"
 						src={previewSrc(file.name, file.type)}
 						alt={file.name}
 						loading="lazy"
@@ -47,14 +47,14 @@
 					onclick={() => download(file.name)}
 					aria-label={`Download ${file.name}`}
 				>
-					<img class="w-full aspect-video object-contain p-4 bg-[#f1ede3]" src={file_preview} alt="" />
+					<img class="w-full aspect-video object-contain p-4 bg-thumb" src={file_preview} alt="" />
 				</button>
 			{/if}
 
 			<div class="flex items-center justify-between gap-2 px-4 pb-4 pt-1">
 				<span class="font-medium text-sm text-ink break-all">{file.name}</span>
 				<button
-					class="shrink-0 p-1.5 rounded-lg text-muted hover:text-[#a0503c] hover:bg-[#a0503c]/10 transition"
+					class="shrink-0 p-1.5 rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition"
 					onclick={() => remove(file.name)}
 					title="Delete"
 					aria-label={`Delete ${file.name}`}
